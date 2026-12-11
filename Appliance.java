@@ -30,7 +30,6 @@ public class Appliance {
         return hoursUsed;
     }
 
-    // ---------- Setters ----------
     public void setName(String name) {
         this.name = name;
     }
