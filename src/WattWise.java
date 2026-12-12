@@ -4,16 +4,8 @@ import java.awt.*;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
-/**
- * WattWise - the main window: the Swing GUI. (Run Main.java to start it.)
- *
- * The GUI only collects input and shows results. All calculations are done by
- * UsageCalculator, BillCalculator, EnergyAdvisor and ComparisonManager,
- * and all saving/loading is done by FileManager.
- */
 public class WattWise extends JFrame {
 
-    // ---------- Colours and fonts ----------
     private static final String FONT = "SansSerif";
     private static final Color NAVY = new Color(15, 23, 42);
     private static final Color SIDEBAR = new Color(10, 16, 30);
@@ -24,14 +16,12 @@ public class WattWise extends JFrame {
     private static final Color TEXT = new Color(241, 245, 249);
     private static final Color MUTED = new Color(148, 163, 184);
 
-    // ---------- Data ----------
-    // One list holds Fan, Light, AirConditioner and plain Appliance objects together
     private final ArrayList<Appliance> appliances;
     private final ComparisonManager comparisonManager = new ComparisonManager();
-    private double pricePerUnit = 8.0;  // Taka per kWh (user can change it)
-    private int editingIndex = -1;      // -1 = adding, otherwise the row being edited
+    private double pricePerUnit = 8.0; 
+    private int editingIndex = -1;    
 
-    // ---------- Navigation ----------
+    
     private static final String[] PAGES = {
             "Dashboard", "Add Appliance", "My Appliances",
             "Bill Calculator", "Energy-Saving Tips", "Monthly Comparison"
@@ -40,38 +30,28 @@ public class WattWise extends JFrame {
     private final JPanel contentPanel = new JPanel(cardLayout);
     private final ArrayList<JButton> navButtons = new ArrayList<>();
 
-    // ---------- Dashboard components ----------
     private JLabel lblCount, lblDaily, lblMonthly, lblBill, lblHighest, lblLatest;
 
-    // ---------- Add / edit form components ----------
     private JComboBox<String> typeBox;
     private JTextField nameField, wattField, qtyField, hoursField;
     private JButton saveButton;
 
-    // ---------- Appliance table ----------
     private DefaultTableModel tableModel;
     private JTable table;
 
-    // ---------- Bill calculator components ----------
     private JTextField priceField;
     private JLabel lblBillKwh, lblBillRate, lblBillTotal;
 
-    // ---------- Tips ----------
     private JTextArea tipsArea;
 
-    // ---------- Monthly comparison components ----------
     private JComboBox<String> monthBox, reportBoxA, reportBoxB;
     private JTextField yearField;
     private JLabel resultLabel;
     private ChartPanel chartPanel;
 
-    // =====================================================================
-    //  Constructor: load saved data, build the window
-    // =====================================================================
     public WattWise() {
         super("WattWise - Smart Electricity Usage & Bill Estimator");
 
-        // Saved data is loaded automatically when the application starts
         appliances = FileManager.loadAppliances();
         comparisonManager.setReports(FileManager.loadReports());
 
@@ -96,9 +76,6 @@ public class WattWise extends JFrame {
         showPage("Dashboard");
     }
 
-    // =====================================================================
-    //  Navigation
-    // =====================================================================
     private JPanel buildSidebar() {
         JPanel side = new JPanel();
         side.setLayout(new BoxLayout(side, BoxLayout.Y_AXIS));
@@ -133,7 +110,6 @@ public class WattWise extends JFrame {
         return side;
     }
 
-    /** Refreshes the data of a page, shows it and highlights its sidebar button. */
     private void showPage(String name) {
         switch (name) {
             case "Dashboard":
@@ -160,9 +136,6 @@ public class WattWise extends JFrame {
         }
     }
 
-    // =====================================================================
-    //  Page 1: Dashboard
-    // =====================================================================
     private JPanel buildDashboardPage() {
         JPanel page = newPage("Dashboard");
 
@@ -217,9 +190,6 @@ public class WattWise extends JFrame {
         }
     }
 
-    // =====================================================================
-    //  Page 2: Add / edit appliance
-    // =====================================================================
     private JPanel buildAddPage() {
         JPanel page = newPage("Add Appliance");
 
@@ -262,7 +232,6 @@ public class WattWise extends JFrame {
         return page;
     }
 
-    /** Validates the form, then adds a new appliance or updates the one being edited. */
     private void saveAppliance() {
         String name = nameField.getText().trim();
         if (name.isEmpty()) {
@@ -327,9 +296,6 @@ public class WattWise extends JFrame {
         saveButton.setText("Add Appliance");
     }
 
-    // =====================================================================
-    //  Page 3: My appliances (JTable)
-    // =====================================================================
     private JPanel buildAppliancesPage() {
         JPanel page = newPage("My Appliances");
 
@@ -337,7 +303,7 @@ public class WattWise extends JFrame {
         tableModel = new DefaultTableModel(columns, 0) {
             @Override
             public boolean isCellEditable(int row, int column) {
-                return false; // editing is done through the form, not inside the table
+                return false;
             }
         };
         table = new JTable(tableModel);
@@ -378,7 +344,7 @@ public class WattWise extends JFrame {
             Appliance a = appliances.get(i);
             tableModel.addRow(new Object[]{
                     i + 1,
-                    a.getApplianceType(),  // polymorphism: the right type name for each object
+                    a.getApplianceType(), 
                     a.getName(),
                     formatNumber(a.getWattage()),
                     a.getQuantity(),
@@ -426,9 +392,6 @@ public class WattWise extends JFrame {
         }
     }
 
-    // =====================================================================
-    //  Page 4: Bill calculator
-    // =====================================================================
     private JPanel buildBillPage() {
         JPanel page = newPage("Bill Calculator");
 
@@ -481,9 +444,7 @@ public class WattWise extends JFrame {
         lblBillTotal.setText(BillCalculator.formatTaka(bill));
     }
 
-    // =====================================================================
-    //  Page 5: Energy-saving tips
-    // =====================================================================
+
     private JPanel buildTipsPage() {
         JPanel page = newPage("Energy-Saving Tips");
 
@@ -511,13 +472,9 @@ public class WattWise extends JFrame {
         tipsArea.setCaretPosition(0);
     }
 
-    // =====================================================================
-    //  Page 6: Monthly comparison
-    // =====================================================================
     private JPanel buildComparisonPage() {
         JPanel page = newPage("Monthly Comparison");
 
-        // ----- Row 1: save the current totals as a monthly report -----
         monthBox = new JComboBox<>(MonthlyReport.getMonthNames());
         monthBox.setSelectedIndex(LocalDate.now().getMonthValue() - 1);
         yearField = new JTextField(String.valueOf(LocalDate.now().getYear()), 6);
@@ -531,7 +488,6 @@ public class WattWise extends JFrame {
         saveRow.add(yearField);
         saveRow.add(saveReportButton);
 
-        // ----- Row 2: choose two reports to compare -----
         reportBoxA = new JComboBox<>();
         reportBoxB = new JComboBox<>();
         JButton compareButton = makeButton("Compare", GREEN);
@@ -550,7 +506,6 @@ public class WattWise extends JFrame {
         controls.add(saveRow);
         controls.add(compareRow);
 
-        // ----- Result text and bar chart -----
         resultLabel = makeLabel("<html>Save at least two monthly reports, select two of them and click Compare.</html>",
                 new Font(FONT, Font.PLAIN, 15), MUTED);
         resultLabel.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
@@ -617,7 +572,6 @@ public class WattWise extends JFrame {
                 "Report Saved", JOptionPane.INFORMATION_MESSAGE);
     }
 
-    /** Refills both drop-downs from the saved reports (selects the two latest months). */
     private void refreshReportBoxes() {
         reportBoxA.removeAllItems();
         reportBoxB.removeAllItems();
@@ -668,9 +622,6 @@ public class WattWise extends JFrame {
         chartPanel.setReports(from, to);
     }
 
-    // =====================================================================
-    //  Bar chart drawn with Swing's own painting (no chart library)
-    // =====================================================================
     private static class ChartPanel extends JPanel {
 
         private MonthlyReport first;
@@ -711,7 +662,6 @@ public class WattWise extends JFrame {
                     BillCalculator.formatTaka(second.getEstimatedBill()));
         }
 
-        /** Draws two bars (one per month) for one measurement. */
         private void drawGroup(Graphics2D g2, int x, int groupWidth, String title,
                                double value1, double value2, String text1, String text2) {
             int top = 60;
