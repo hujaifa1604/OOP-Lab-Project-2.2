@@ -51,7 +51,7 @@ public class ComparisonManager {
     public double billDifference(MonthlyReport from, MonthlyReport to) {
         return to.getEstimatedBill() - from.getEstimatedBill();
     }
-/
+
     public double percentChange(MonthlyReport from, MonthlyReport to) {
         if (from.getTotalKwh() == 0) {
             return 0;
