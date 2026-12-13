@@ -3,9 +3,9 @@ public class Appliance {
     private static final int DAYS_IN_MONTH = 30;
 
     private String name;
-    private double wattage;
+    private double wattage; 
     private int quantity;
-    private double hoursUsed;
+    private double hoursUsed; 
 
     public Appliance(String name, double wattage, int quantity, double hoursUsed) {
         this.name = name;
@@ -54,6 +54,7 @@ public class Appliance {
         return calculateDailyUsage() * DAYS_IN_MONTH;
     }
 
+    
     public String getApplianceType() {
         return "Other";
     }
