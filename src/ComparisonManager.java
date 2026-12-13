@@ -43,7 +43,6 @@ public class ComparisonManager {
     }
 
 
-
     public double consumptionDifference(MonthlyReport from, MonthlyReport to) {
         return to.getTotalKwh() - from.getTotalKwh();
     }
