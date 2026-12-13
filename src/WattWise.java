@@ -4,7 +4,9 @@ import java.awt.*;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
+
 public class WattWise extends JFrame {
+
 
     private static final String FONT = "SansSerif";
     private static final Color NAVY = new Color(15, 23, 42);
@@ -16,12 +18,13 @@ public class WattWise extends JFrame {
     private static final Color TEXT = new Color(241, 245, 249);
     private static final Color MUTED = new Color(148, 163, 184);
 
+ 
     private final ArrayList<Appliance> appliances;
     private final ComparisonManager comparisonManager = new ComparisonManager();
-    private double pricePerUnit = 8.0; 
-    private int editingIndex = -1;    
+    private double pricePerUnit = 8.0;
+    private int editingIndex = -1; 
 
-    
+
     private static final String[] PAGES = {
             "Dashboard", "Add Appliance", "My Appliances",
             "Bill Calculator", "Energy-Saving Tips", "Monthly Comparison"
@@ -30,27 +33,34 @@ public class WattWise extends JFrame {
     private final JPanel contentPanel = new JPanel(cardLayout);
     private final ArrayList<JButton> navButtons = new ArrayList<>();
 
+
     private JLabel lblCount, lblDaily, lblMonthly, lblBill, lblHighest, lblLatest;
 
     private JComboBox<String> typeBox;
     private JTextField nameField, wattField, qtyField, hoursField;
     private JButton saveButton;
 
+
     private DefaultTableModel tableModel;
     private JTable table;
+
 
     private JTextField priceField;
     private JLabel lblBillKwh, lblBillRate, lblBillTotal;
 
+
     private JTextArea tipsArea;
+
 
     private JComboBox<String> monthBox, reportBoxA, reportBoxB;
     private JTextField yearField;
     private JLabel resultLabel;
     private ChartPanel chartPanel;
 
+
     public WattWise() {
         super("WattWise - Smart Electricity Usage & Bill Estimator");
+
 
         appliances = FileManager.loadAppliances();
         comparisonManager.setReports(FileManager.loadReports());
@@ -75,6 +85,7 @@ public class WattWise extends JFrame {
         refreshReportBoxes();
         showPage("Dashboard");
     }
+
 
     private JPanel buildSidebar() {
         JPanel side = new JPanel();
@@ -135,6 +146,7 @@ public class WattWise extends JFrame {
             button.setForeground(active ? GREEN : TEXT);
         }
     }
+
 
     private JPanel buildDashboardPage() {
         JPanel page = newPage("Dashboard");
@@ -296,6 +308,7 @@ public class WattWise extends JFrame {
         saveButton.setText("Add Appliance");
     }
 
+
     private JPanel buildAppliancesPage() {
         JPanel page = newPage("My Appliances");
 
@@ -344,7 +357,7 @@ public class WattWise extends JFrame {
             Appliance a = appliances.get(i);
             tableModel.addRow(new Object[]{
                     i + 1,
-                    a.getApplianceType(), 
+                    a.getApplianceType(),
                     a.getName(),
                     formatNumber(a.getWattage()),
                     a.getQuantity(),
@@ -391,6 +404,7 @@ public class WattWise extends JFrame {
             refreshTable();
         }
     }
+
 
     private JPanel buildBillPage() {
         JPanel page = newPage("Bill Calculator");
@@ -444,7 +458,7 @@ public class WattWise extends JFrame {
         lblBillTotal.setText(BillCalculator.formatTaka(bill));
     }
 
-
+ 
     private JPanel buildTipsPage() {
         JPanel page = newPage("Energy-Saving Tips");
 
@@ -471,6 +485,7 @@ public class WattWise extends JFrame {
         tipsArea.setText(sb.toString());
         tipsArea.setCaretPosition(0);
     }
+
 
     private JPanel buildComparisonPage() {
         JPanel page = newPage("Monthly Comparison");
@@ -622,6 +637,7 @@ public class WattWise extends JFrame {
         chartPanel.setReports(from, to);
     }
 
+
     private static class ChartPanel extends JPanel {
 
         private MonthlyReport first;
@@ -707,7 +723,6 @@ public class WattWise extends JFrame {
             g2.drawString(text, centerX - fm.stringWidth(text) / 2, y);
         }
     }
-
 
     private JPanel newPage(String title) {
         JPanel page = new JPanel(new BorderLayout(0, 20));
