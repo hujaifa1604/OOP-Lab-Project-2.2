@@ -16,6 +16,7 @@ public class FileManager {
     public static boolean saveAppliances(ArrayList<Appliance> appliances) {
         try (BufferedWriter writer = Files.newBufferedWriter(Paths.get(APPLIANCE_FILE), StandardCharsets.UTF_8)) {
             for (Appliance a : appliances) {
+                
                 String safeName = a.getName().replace("|", "/"); 
                 writer.write(a.getApplianceType() + "|" + safeName + "|" + a.getWattage()
                         + "|" + a.getQuantity() + "|" + a.getHoursUsed());
@@ -39,7 +40,7 @@ public class FileManager {
             while ((line = reader.readLine()) != null) {
                 String[] parts = line.split("\\|");
                 if (parts.length != 5) {
-                    continue;
+                    continue; 
                 }
                 try {
                     double wattage = Double.parseDouble(parts[2]);
@@ -47,15 +48,14 @@ public class FileManager {
                     double hours = Double.parseDouble(parts[4]);
                     appliances.add(createAppliance(parts[0], parts[1], wattage, quantity, hours));
                 } catch (NumberFormatException e) {
-                
+                 
                 }
             }
         } catch (IOException e) {
-        
+
         }
         return appliances;
     }
-
 
     public static Appliance createAppliance(String type, String name, double wattage, int quantity, double hours) {
         if (type.equals("Fan")) {
@@ -67,7 +67,6 @@ public class FileManager {
         }
         return new Appliance(name, wattage, quantity, hours);
     }
-
 
     public static boolean saveReports(ArrayList<MonthlyReport> reports) {
         try (BufferedWriter writer = Files.newBufferedWriter(Paths.get(REPORT_FILE), StandardCharsets.UTF_8)) {
@@ -106,9 +105,11 @@ public class FileManager {
                         reports.add(new MonthlyReport(month, year, count, kwh, bill));
                     }
                 } catch (NumberFormatException e) {
+                
                 }
             }
         } catch (IOException e) {
+
         }
         return reports;
     }
