@@ -2,7 +2,6 @@ import java.util.Locale;
 
 public class BillCalculator {
 
-
     public static final String CURRENCY = "\u09F3";
 
     public static double calculateBill(double monthlyKwh, double pricePerUnit) {
