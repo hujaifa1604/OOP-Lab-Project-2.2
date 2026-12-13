@@ -1,9 +1,8 @@
 import java.util.ArrayList;
 
-
 public class EnergyAdvisor {
 
-    private static final double FAN_LIMIT = 10; 
+    private static final double FAN_LIMIT = 10;
     private static final double LIGHT_LIMIT = 8;
     private static final double AC_LIMIT = 8;
     private static final double COMPUTER_LIMIT = 8;
