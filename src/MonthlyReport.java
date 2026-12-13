@@ -5,10 +5,10 @@ public class MonthlyReport implements Comparable<MonthlyReport> {
             "July", "August", "September", "October", "November", "December"
     };
 
-    private int month;          
+    private int month;           
     private int year;
     private int applianceCount;
-    private double totalKwh;    
+    private double totalKwh;     
     private double estimatedBill; 
 
     public MonthlyReport(int month, int year, int applianceCount, double totalKwh, double estimatedBill) {
