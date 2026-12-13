@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+
 public class UsageCalculator {
 
     public static double calculateApplianceDaily(Appliance appliance) {
